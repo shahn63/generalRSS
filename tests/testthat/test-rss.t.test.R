@@ -14,9 +14,10 @@ test_that("rss.t.test works as expected",{
   rss.data2<-rss.simulation(H=3,nsamp=c(6,8,10),dist="normal", rho=0.8,delta=0)
   result=rss.t.test(data1=rss.data, data2=rss.data2, alpha=0.05, alternative="two.sided", mu0=0, method='naive')
   expect_equal(result$RSS_mean, c(0.0907,-0.05269), tolerance = 1e-3)
-  expect_equal(result$t, 1.1199, tolerance = 1e-3)
-  expect_equal(result$p.value, 0.2701, tolerance = 1e-3)
-  expect_equal(result$CI, c(-0.1163,0.40320), tolerance = 1e-3)
+  # Independent equal-rank variance calculation with stratum sample sizes.
+  expect_equal(result$t, 0.6524334, tolerance = 1e-3)
+  expect_equal(result$p.value, 0.5182663, tolerance = 1e-3)
+  expect_equal(result$CI, c(-0.3024518,0.5893389), tolerance = 1e-3)
   expect_equal(result$df, 36, tolerance = 1e-3)
 
 })
