@@ -116,14 +116,16 @@ rss.t.test <- function(data1, data2=NULL, alpha=0.05, alternative="two.sided", m
       rss.diff = rss.mu1-rss.mu2
       varh1 = tapply(data1$y,data1$rank,stats::var)
       varh2 = tapply(data2$y,data2$rank,stats::var)
-      pvarh = ((n1-1)*varh1 + (n2-1)*varh2)/(n1+n2-2)
+      dfh = nsamp1 + nsamp2 - 2
+      pvarh = ((nsamp1-1)*varh1 + (nsamp2-1)*varh2)/dfh
+      var.diff.h = (1/nsamp1+1/nsamp2)*pvarh
 
-      rss.sd = sqrt(sum((1/n1+1/n2)*pvarh))/H
+      rss.sd = sqrt(sum(var.diff.h))/H
       tstat = (rss.diff - mu0)/rss.sd
 
       if(method == "sample"){
-        nom = ( sum( (1/n1+1/n2) * pvarh ) )^2
-        denom = sum( (1/n1+1/n2)^2 * pvarh^2 / (nsamp1+nsamp2-2) )
+        nom = sum(var.diff.h)^2
+        denom = sum(var.diff.h^2 / dfh)
         nu = nom/denom
       }else if(method == "naive"){
         nu = sum(nsamp1) + sum(nsamp2) - 2*H
